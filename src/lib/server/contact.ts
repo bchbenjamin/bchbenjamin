@@ -1,3 +1,4 @@
+import {publicContactOrigin} from "./public-origin";
 import nodemailer from "nodemailer";
 import {db} from "./public-portfolio";
 import {ApiError,audit,randomToken,sha256,type Owner} from "./owner-auth";
@@ -49,7 +50,7 @@ export async function submitContact(request:Request,path:string[]){
   const actual=await find(r.id);return {status:actual.status,message:actual.status==="NOTIFIED"?"Your email is verified and your message was delivered.":"Your email is verified. Your submission is awaiting review or delivery."};
  }
  if(path.length)throw new ApiError(404,"Not found");
- if(request.headers.get("origin")!==origin()||request.headers.get("sec-fetch-site")==="cross-site")throw new ApiError(403,"Invalid origin");
+ if(!publicContactOrigin(request.headers.get("origin")))throw new ApiError(403,"Invalid origin");
  const b=await body(request);if(trim(b.website,500))return accepted;
  const name=trim(b.name,160),email=trim(b.email,320).toLowerCase(),organization=trim(b.organization,180),subject=trim(b.subject,180),message=trim(b.message,5000);
  if(name.length<2||!subject||message.length<20||!/^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/.test(email)||/[\r\n]/.test(email))throw new ApiError(400,"Invalid contact fields");

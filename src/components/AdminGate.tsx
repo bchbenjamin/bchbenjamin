@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import HoloAuth from "@/components/HoloAuth";
+import AdminSnapshot from "@/components/AdminSnapshot";
 import AdminNotifications from "@/components/AdminNotifications";
 import AdminAnalytics from "@/components/AdminAnalytics";
 import LogoutButton from "@/components/LogoutButton";
@@ -57,7 +58,7 @@ export default function AdminGate() {
 
   if (!session.stepUp) return <HoloAuth><AdminStepUp configured={session.totpConfigured} onVerified={() => setSession(current => current ? { ...current, totpConfigured: true, stepUp: true } : current)} /></HoloAuth>;
 
-  const sections = {"Analytics":AdminAnalytics,"Notifications":AdminNotifications,"Site builder":SiteBuilder,"Profile & content":AdminContentManager,"Media":MediaLibrary,"Resume":ResumeStudio,"Inbox":AdminContactPanel,"LinkedIn":LinkedInPublishingPanel};
+  const sections = {"Analytics":AdminAnalytics,"Public delivery":AdminSnapshot,"Notifications":AdminNotifications,"Site builder":SiteBuilder,"Profile & content":AdminContentManager,"Media":MediaLibrary,"Resume":ResumeStudio,"Inbox":AdminContactPanel,"LinkedIn":LinkedInPublishingPanel};
   const Panel=sections[section as keyof typeof sections];
   return <div className="kippo-layout">
     <header className="kippo-top"><Link href="/" className="kippo-brand">PORTFOLIO / DEV</Link><button type="button" className="kippo-menu" aria-expanded={menu} aria-controls="kippo-nav" onClick={()=>setMenu(!menu)}> {menu?"Close":"Menu"} </button><span className="kippo-verified">TOTP verified</span></header>

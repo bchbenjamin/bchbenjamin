@@ -1,0 +1,10 @@
+"use client";
+import {useEffect,useState} from "react";
+type Status={enabled:boolean;revision?:string;published_revision?:string;published_at?:string;last_error?:string;publishing?:boolean};
+export default function AdminSnapshot(){
+ const [state,setState]=useState<Status|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const load=async()=>{const r=await fetch("/api/v1/admin/snapshot",{credentials:"include",cache:"no-store"});if(!r.ok)throw Error("Publication status unavailable");setState(await r.json());};
+ useEffect(()=>{const t=window.setTimeout(()=>{void load().catch(()=>setMessage("Publication status unavailable"));},0);return()=>clearTimeout(t)},[]);
+ async function publish(){setBusy(true);setMessage("");try{const csrf=await fetch("/api/v1/csrf",{credentials:"include",cache:"no-store"});if(!csrf.ok)throw Error("Session verification required");const {token}=await csrf.json();const r=await fetch("/api/v1/admin/snapshot",{method:"POST",credentials:"include",headers:{"X-XSRF-TOKEN":token}});if(!r.ok)throw Error("Publication failed; retry after checking storage.");const v=await r.json();setMessage(v.published?"Public snapshot published.":"Publication pending.");await load()}catch(e){setMessage(e instanceof Error?e.message:"Publication failed")}finally{setBusy(false)}}
+ return <section><h2>Public delivery</h2><p>Publishes only visible records and files. Private data stays in the owner database.</p>{state?.enabled===false?<p>Cloudflare snapshot delivery is not enabled.</p>:state?<><p>Current revision: {state.revision} · Published: {state.published_revision}</p><p>{state.publishing?"Publishing":state.revision===state.published_revision?"Up to date":"Pending changes"}</p>{state.published_at&&<p>Last published: {new Date(state.published_at).toLocaleString()}</p>}{state.last_error&&<p role="alert">{state.last_error}</p>}<button className="button button-primary" disabled={busy||state.publishing} onClick={()=>void publish()}>{busy?"Publishing…":"Publish now"}</button></>:null}<p role="status">{message}</p></section>
+}

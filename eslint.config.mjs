@@ -11,7 +11,7 @@ const eslintConfig = defineConfig([
       "no-console": ["warn", { allow: ["warn", "error"] }]
     }
   },
-  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"])
+  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts", ".cloudflare-stage/**", "cloudflare-dist/**"])
 ]);
 
 export default eslintConfig;

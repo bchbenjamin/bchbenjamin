@@ -19,7 +19,7 @@ export default function JellyBeanMessaging({ownerName}:{ownerName:string}){
   async function submit(event:FormEvent){event.preventDefault();if(busy)return;setBusy(true);setStatus(null);
     try{
       localStorage.setItem("jb-messaging-profile",JSON.stringify(profile));
-      const response=await fetch(`${apiBase}/api/v1/public/contact`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...profile,subject:"Portfolio enquiry",message:message.trim(),website:""})});
+      const response=await fetch(`${apiBase}/api/v1/public/contact`,{method:"POST",credentials:"omit",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...profile,subject:"Portfolio enquiry",message:message.trim(),website:""})});
       const result=await response.json().catch(()=>({})) as {message?:string};
       if(!response.ok)throw new Error(result.message||(response.status===429?"Please wait before sending another message.":"Message could not be sent."));
       setStatus({kind:"success",text:"Message submitted. Check your email for the verification link."});setMessage("");

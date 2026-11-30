@@ -1,3 +1,4 @@
+import {snapshotEnabled,markSnapshotDirty,publishSnapshot,snapshotStatus} from "@/lib/server/snapshot-publisher";
 import {revalidatePath} from "next/cache";
 import {owner,json,fail,ApiError,enroll,verify,audit,secureHeaders} from "@/lib/server/owner-auth";
 import {body,content} from "@/lib/server/admin-content";
@@ -25,6 +26,7 @@ async function handle(request:Request,{params}:{params:Promise<{path?:string[]}>
   }
   const a=await owner(request);let result:unknown;
   switch(resource){
+   case "snapshot":if(rest.length)throw new ApiError(404,"Not found");if(request.method==="GET")return json(await snapshotStatus());if(request.method==="POST"){await markSnapshotDirty();return json(await publishSnapshot(true));}throw new ApiError(405,"Method not allowed");
    case "content":result=await content(request,rest,a);break;
    case "site-configuration":result=await siteConfig(request,rest,a);break;
    case "notifications":result=await notifications(request,rest,a);break;
@@ -37,7 +39,13 @@ async function handle(request:Request,{params}:{params:Promise<{path?:string[]}>
    case "audit":if(rest.length||request.method!=="GET")throw new ApiError(404,"Not found");result=await db()`SELECT actor_issuer,actor_subject,action,resource,resource_id,occurred_at FROM admin_audit_log ORDER BY occurred_at DESC LIMIT 100`;break;
    default:throw new ApiError(404,"Unknown operation");
   }
-  if(!["GET","HEAD"].includes(request.method)&&["content","site-configuration","notifications","media"].includes(resource)&&!(resource==="media"&&rest[0]==="uploads"&&rest[2]!=="complete"))revalidatePath("/","layout");
+  if(!["GET","HEAD"].includes(request.method)&&["content","site-configuration","notifications","media"].includes(resource)&&!(resource==="media"&&rest[0]==="uploads"&&rest[2]!=="complete")){
+   revalidatePath("/","layout");
+   if(snapshotEnabled()){
+    try{const published=await publishSnapshot();if(!published.published){const r=result instanceof Response?result:result===null?new Response(null,{status:204,headers:secureHeaders}):json(result);r.headers.set("X-Portfolio-Publication","pending");return r;}}
+    catch{const r=result instanceof Response?result:result===null?new Response(null,{status:204,headers:secureHeaders}):json(result);r.headers.set("X-Portfolio-Publication","pending");return r;}
+   }
+  }
   if(result instanceof Response)return result;
   return result===null?new Response(null,{status:204,headers:secureHeaders}):json(result);
  }catch(e){return fail(e)}

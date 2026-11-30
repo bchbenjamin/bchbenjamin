@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-public-snapshot]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -49,6 +49,12 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Build Cloudflare public frontend
+        run: npm run build:cloudflare
+
+      - name: Verify public artifact
+        run: node scripts/check-cloudflare.mjs
 
       - name: Secret scan
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2

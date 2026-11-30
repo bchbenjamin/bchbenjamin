@@ -1,3 +1,4 @@
+import {publicCors,publicContactOrigin} from "@/lib/server/public-origin";
 import {db,readPublicResource} from "@/lib/server/public-portfolio";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -11,7 +12,7 @@ export async function GET(_request:Request,{params}:{params:Promise<{path?:strin
 }
 export async function POST(request:Request,{params}:{params:Promise<{path?:string[]}>}){
  const {path=[]}=await params;
- if(path[0]==="contact"){const {submitContact}=await import("@/lib/server/contact");const {fail}=await import("@/lib/server/owner-auth");try{return Response.json(await submitContact(request,path.slice(1)),{status:path.length===1?202:200,headers})}catch(e){return fail(e)}}
+ if(path[0]==="contact"){const {submitContact}=await import("@/lib/server/contact");const {fail}=await import("@/lib/server/owner-auth");try{return Response.json(await submitContact(request,path.slice(1)),{status:path.length===1?202:200,headers:{...headers,...publicCors(request)}})}catch(e){const r=fail(e);for(const [k,v] of Object.entries(publicCors(request)))r.headers.set(k,v);return r}}
  if(path.join("/")!=="analytics")return Response.json({error:"not_found"},{status:404,headers});
  if(request.headers.get("DNT")==="1"||request.headers.get("Sec-GPC")==="1")return new Response(null,{status:204,headers});
  const origin=request.headers.get("origin");
@@ -32,4 +33,10 @@ export async function POST(request:Request,{params}:{params:Promise<{path?:strin
   await db()`INSERT INTO portfolio_analytics(day,country,model,os,browser,source,medium,campaign,visits) VALUES ((now() AT TIME ZONE 'UTC')::date,${country},${clean("model",80)},${clean("os",30)},${clean("browser",30)},${clean("source",80)},${clean("medium",80)},${clean("campaign",80)},1) ON CONFLICT(day,country,model,os,browser,source,medium,campaign) DO UPDATE SET visits=portfolio_analytics.visits+1`;
   return new Response(null,{status:204,headers});
  }catch{return Response.json({error:"analytics_unavailable"},{status:503,headers});}
+}
+
+export async function OPTIONS(request:Request,{params}:{params:Promise<{path?:string[]}>}){
+ const {path=[]}=await params;
+ if(path.join("/")!=="contact"||!publicContactOrigin(request.headers.get("origin")))return new Response(null,{status:403});
+ return new Response(null,{status:204,headers:publicCors(request)});
 }
