@@ -17,23 +17,27 @@ contact processing and administrative mutations; Neon remains the source of trut
   Messaging is the only ordinary user operation that requires the backend.
 
 ## Set up
-Use a dedicated free Git-integrated Pages project, build branch
-cloudflare-public-snapshot until reviewed, build command npm run build:pages,
-output cloudflare-dist, Node 24. Set CF_SOURCE_ORIGIN and CF_ADMIN_ORIGIN to the
-backend origin. If Vercel is unavailable, generate a snapshot locally with the
-existing database and upload the built assets with Wrangler. Do not commit
-snapshots or media to Git. If choosing direct upload only, use a CI dispatcher
-instead of a Pages deploy hook; direct upload projects cannot use Git integration.
+The dedicated direct-upload Pages project bchbenjamin-portfolio was provisioned
+without R2 or a payment card. Its initial public release is at
+https://bchbenjamin-portfolio.pages.dev. Git-integrated deploy hooks are not
+supported by direct-upload projects.
 
 ## Automatic publication
-Apply V22 before enabling PUBLIC_SNAPSHOT_ENABLED. Set PAGES_DEPLOY_HOOK on
-Vercel to the Git-integrated project hook, and PAGES_PUBLIC_ORIGIN to its stable
-public URL. V22 triggers transactionally mark public source changes. The owner
-API queues one build per five minutes, with pending state until the active static
-snapshot has the matching source revision. Admin Public delivery can retry;
-the existing maintenance cron also retries. Never equate queued with published.
-The build verifies source revision before completion and refuses partial bundles.
-Multiple updates may be coalesced; 500 monthly builds are included.
+After review, merge the branch to main and apply V22. Configure the GitHub
+Actions variables CF_SOURCE_ORIGIN, CF_ADMIN_ORIGIN, CLOUDFLARE_ACCOUNT_ID.
+Configure the account-scoped Cloudflare Pages Edit token as the GitHub Actions
+secret CLOUDFLARE_PAGES_TOKEN. Store the same random callback secret in GitHub
+Actions and Vercel as PAGES_PUBLISH_CALLBACK_SECRET. On Vercel set
+PAGES_PUBLIC_ORIGIN to the stable Pages URL and a repository-restricted
+fine-grained GitHub token with Actions write as PAGES_GITHUB_DISPATCH_TOKEN.
+Only enable PUBLIC_SNAPSHOT_ENABLED after verifying these settings.
+The owner API dispatches the workflow; it builds, checks the current revision,
+deploys, removes old deployments, and acknowledges completion via an
+authenticated callback. A failed step never acknowledges publication.
+The existing maintenance cron and manual retry can dispatch pending changes.
+Do not store private data or database credentials in GitHub Actions artifacts.
+Vercel currently returns 402; use a trusted local export for initial/manual
+deployment until the API is restored.
 
 ## Privacy and cutover
 Every Pages deployment has a historical URL. Use a dedicated project; delete
