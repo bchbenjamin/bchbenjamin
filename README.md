@@ -127,8 +127,8 @@ A lightweight desktop video editor designed to stay usable on low-spec PCs, with
 ## Recent public activity
 
 <!-- PROFILE_ACTIVITY_START -->
-- [siddhi](https://github.com/bchbenjamin/siddhi)
 - [agent](https://github.com/bchbenjamin/agent)
+- [siddhi](https://github.com/bchbenjamin/siddhi)
 - [capstone-CP002-benjamin-yogeetha](https://github.com/bchbenjamin/capstone-CP002-benjamin-yogeetha)
 - [SIP](https://github.com/bchbenjamin/SIP)
 - [BAINB501](https://github.com/bchbenjamin/BAINB501)
