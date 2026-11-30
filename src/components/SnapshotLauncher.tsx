@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import Image from "next/image";
 import JellyBeanExperience from "@/components/JellyBeanExperience";
 import {parseSnapshot,type PublicSnapshot} from "@/lib/snapshot";
-const url=(process.env.NEXT_PUBLIC_SNAPSHOT_ORIGIN||"https://assets.bchbenjamin.in").replace(/\/$/,"")+"/data/portfolio.json";
+const url="/data/portfolio.json";
 export default function SnapshotLauncher({initialApp=null}:{initialApp?:string|null}){
  const [snapshot,setSnapshot]=useState<PublicSnapshot|null>(null),[error,setError]=useState(false),[attempt,setAttempt]=useState(0),[project,setProject]=useState<string|null>(null);
  useEffect(()=>{

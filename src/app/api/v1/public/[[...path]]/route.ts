@@ -6,6 +6,7 @@ const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-
 export async function GET(_request:Request,{params}:{params:Promise<{path?:string[]}>}){
  try{
   const {path=[]}=await params;
+  if(path.join("/")==="snapshot-revision"){const [row]=await db()`SELECT revision::text FROM public_snapshot_state WHERE id=1`;return Response.json(row,{headers})}
   const value=await readPublicResource(path);
   return value===null?Response.json({error:"not_found"},{status:404,headers}):Response.json(value,{headers});
  }catch{return Response.json({error:"public_data_unavailable"},{status:503,headers});}

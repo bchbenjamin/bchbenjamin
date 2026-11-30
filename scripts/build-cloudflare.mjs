@@ -2,7 +2,7 @@ import {cpSync,mkdirSync,writeFileSync,rmSync,readFileSync,symlinkSync} from "no
 import {resolve,join} from "node:path";
 import {spawnSync} from "node:child_process";
 const root=process.cwd(),stage=resolve(".cloudflare-stage"),output=resolve("cloudflare-dist");
-const assetOrigin=process.env.CF_ASSET_ORIGIN||"https://assets.bchbenjamin.in";
+const assetOrigin="https://www.bchbenjamin.in";
 const adminOrigin=process.env.CF_ADMIN_ORIGIN||"https://api.bchbenjamin.in";
 for(const origin of [assetOrigin,adminOrigin]){const url=new URL(origin);if(url.protocol!=="https:"&&url.hostname!=="127.0.0.1"&&url.hostname!=="localhost")throw Error("HTTPS origin required");if(url.pathname!=="/"||url.username||url.password||url.search||url.hash)throw Error("Origin must not include a path or credentials")}
 rmSync(stage,{recursive:true,force:true});mkdirSync(stage);
@@ -19,13 +19,10 @@ for(const [path,appId] of Object.entries(routes)){const dir=join(app,path);mkdir
 writeFileSync(join(app,"not-found.tsx"),'export default function NotFound(){return <main><h1>Page not found</h1><a href="/">Return to portfolio</a></main>}');
 writeFileSync(join(stage,"next.config.ts"),'import type {NextConfig} from "next";const config:NextConfig={output:"export",trailingSlash:true,images:{unoptimized:true},typescript:{ignoreBuildErrors:true},poweredByHeader:false,turbopack:{root:'+JSON.stringify(root)+'}};export default config;');
 // Never pass database credentials to the public build.
-const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_OPTIONS:process.env.NODE_OPTIONS||"--max-old-space-size=900",NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_STATIC_FRONTEND:"1",NEXT_PUBLIC_SNAPSHOT_ORIGIN:assetOrigin,NEXT_PUBLIC_ADMIN_ORIGIN:adminOrigin,NEXT_PUBLIC_API_BASE_URL:adminOrigin};
+const env={PATH:process.env.PATH,HOME:process.env.HOME,NODE_OPTIONS:process.env.NODE_OPTIONS||"--max-old-space-size=900",NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_STATIC_FRONTEND:"1",NEXT_PUBLIC_ADMIN_ORIGIN:adminOrigin,NEXT_PUBLIC_API_BASE_URL:adminOrigin};
 const result=spawnSync(process.execPath,[resolve("node_modules/next/dist/bin/next"),"build"],{cwd:stage,env,stdio:"inherit"});
 if(result.status!==0)throw Error("Static frontend build failed: "+(result.signal||result.error?.message||result.status));
 rmSync(output,{recursive:true,force:true});cpSync(join(stage,"out"),output,{recursive:true});
-writeFileSync(join(output,"_redirects"),"/admin "+adminOrigin+"/developer-entry 302\n/login "+adminOrigin+"/developer-entry 302\n/contact/verify "+adminOrigin+"/contact/verify 302\n/projects/* /projects/index.html 200\n");
-const worker=readFileSync("cloudflare/public-worker.mjs","utf8").replace(JSON.stringify("__ASSET_ORIGIN__"),JSON.stringify(assetOrigin)).replace(JSON.stringify("__ADMIN_ORIGIN__"),JSON.stringify(adminOrigin));
-writeFileSync(join(output,"_worker.js"),worker);
-writeFileSync(join(output,"_routes.json"),JSON.stringify({version:1,include:["/","/about","/about/","/projects","/projects/","/projects/*","/experience","/experience/","/links","/links/","/contact","/contact/","/robots.txt","/sitemap.xml","/llms.txt","/ln.txt","/share-image","/admin","/admin/","/login","/login/","/contact/verify","/contact/verify/"],exclude:[]}));
-writeFileSync(join(output,"_headers"),"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n");
-console.warn("Static frontend prepared in "+output);
+writeFileSync(join(output,"_redirects"),"/admin "+adminOrigin+"/developer-entry 302\n/login "+adminOrigin+"/developer-entry 302\n/contact/verify "+adminOrigin+"/contact/verify 302\n");
+writeFileSync(join(output,"_headers"),"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Cache-Control: public, max-age=0, must-revalidate\n/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n");
+console.warn("Static shell prepared in "+output);

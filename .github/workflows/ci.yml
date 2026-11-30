@@ -56,6 +56,12 @@ jobs:
       - name: Verify public artifact
         run: node scripts/check-cloudflare.mjs
 
+      - name: Retain static shell only
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-shell
+          path: cloudflare-dist
+          retention-days: 1
       - name: Secret scan
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:

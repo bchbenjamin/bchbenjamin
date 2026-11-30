@@ -7,7 +7,7 @@ const media=(id:string)=>({id,original_filename:"photo.jpg",content_type:"image/
 it("copies only visible media and rewrites its URLs off Vercel",()=>{
  const result=makeSnapshot({...site,owner:{...site.owner,photoUrl:media(hidden).url},gallery:[media(id),media(hidden)],files:[],notifications:[]},[asset],"https://assets.example.com","2");
  expect(result.site.gallery).toHaveLength(1);
- expect(result.site.gallery[0].url).toBe("https://assets.example.com/media/"+id);
+ expect(result.site.gallery[0].url).toBe("https://assets.example.com/media/"+id+".jpg");
  expect(result.site.owner.photoUrl).toBeUndefined();
  expect(JSON.stringify(result)).not.toContain(hidden);
  expect(parseSnapshot(JSON.parse(JSON.stringify(result))).revision).toBe("2");

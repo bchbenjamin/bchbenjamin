@@ -4,11 +4,12 @@ export type PublicSnapshot={schema:1;revision:string;publishedAt:string;site:Sit
 const allowedMime=new Set(["image/jpeg","image/png","image/webp","image/gif","application/pdf","video/mp4","video/webm"]);
 export type PublicAsset={id:string;content_type:string;byte_size:number;revision:string};
 export const validAsset=(a:PublicAsset)=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(a.id)&&allowedMime.has(a.content_type)&&Number.isSafeInteger(Number(a.byte_size))&&Number(a.byte_size)>0&&Number(a.byte_size)<=12582912;
-export const mediaKey=(id:string)=>"media/"+id;
+const extensions:Record<string,string>={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","application/pdf":"pdf","video/mp4":"mp4","video/webm":"webm"};
+export const mediaKey=(id:string,mime:string)=>"media/"+id+"."+extensions[mime];
 const mediaPattern=/^\/api\/v1\/public\/media\/([0-9a-f-]{36})$/i;
 function copyKeys<T extends object>(value:T,keys:readonly string[]):T {return Object.fromEntries(Object.entries(value).filter(([k])=>keys.includes(k))) as T;}
 export function makeSnapshot(site:SiteContent,assets:PublicAsset[],origin:string,revision:string,publishedAt=new Date().toISOString()):PublicSnapshot{
- const allowed=new Set(assets.filter(validAsset).map(a=>a.id));
+ const allowed=new Map(assets.filter(validAsset).map(a=>[a.id,a.content_type]));
  const base=new URL(origin);
  if(base.protocol!=="https:"&&base.hostname!=="localhost"&&base.hostname!=="127.0.0.1")throw Error("Invalid asset origin");
  const assetUrl=(value:string|undefined):string|undefined=>{
@@ -17,12 +18,12 @@ export function makeSnapshot(site:SiteContent,assets:PublicAsset[],origin:string
    const u=new URL(value,"https://www.bchbenjamin.in");
    const m=mediaPattern.exec(u.pathname);
    if(m&&(!value.startsWith("/")&&!["www.bchbenjamin.in","bchbenjamin.in","api.bchbenjamin.in","admin.bchbenjamin.in"].includes(u.hostname)))return undefined;
-   if(m)return allowed.has(m[1])?new URL(mediaKey(m[1]),base.href.endsWith("/")?base.href:base.href+"/").href:undefined;
+   if(m)return allowed.has(m[1])?new URL(mediaKey(m[1],allowed.get(m[1])!),base.href.endsWith("/")?base.href:base.href+"/").href:undefined;
    if(u.pathname.startsWith("/api/")||u.pathname.startsWith("/admin")||u.pathname.startsWith("/login"))return undefined;
    return u.protocol==="https:"&&!u.username&&!u.password?u.href:undefined;
   }catch{return undefined}
  };
- const publicMedia=<T extends {id:string;url:string}>(list:T[])=>list.filter(x=>allowed.has(x.id)).map(x=>({...x,url:new URL(mediaKey(x.id),base.href.endsWith("/")?base.href:base.href+"/").href}));
+ const publicMedia=<T extends {id:string;url:string}>(list:T[])=>list.filter(x=>allowed.has(x.id)).map(x=>({...x,url:new URL(mediaKey(x.id,allowed.get(x.id)!),base.href.endsWith("/")?base.href:base.href+"/").href}));
  const launcher=copyKeys(site.launcher,["customApps","homeLayout","chessComProfileUrl","lichessProfileUrl","wallpaper","wallpaperImageUrl","appLabels","microbeCount","microbeSpeed","appColumns","showLabels","hiddenApps","appOrder","showSearch","showClock","showGallery","showStatusBar","showDock","showPageIndicator","showNavigationBar"]);
  const homeContent=copyKeys(site.homeContent,["heroEyebrow","focus","aboutTitle","aboutParagraphs","projectsTitle","projectsDescription","skillsTitle","skillsDescription","contactTitle","contactDescription"]);
  return {schema:1,revision,publishedAt,site:{
