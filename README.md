@@ -127,11 +127,11 @@ A lightweight desktop video editor designed to stay usable on low-spec PCs, with
 ## Recent public activity
 
 <!-- PROFILE_ACTIVITY_START -->
+- [Beeper](https://github.com/bchbenjamin/Beeper) — Unofficial community native Beeper client for Windows and Fedora — lightweight, no separate hosting
 - [agent](https://github.com/bchbenjamin/agent)
 - [siddhi](https://github.com/bchbenjamin/siddhi)
 - [capstone-CP002-benjamin-yogeetha](https://github.com/bchbenjamin/capstone-CP002-benjamin-yogeetha)
 - [SIP](https://github.com/bchbenjamin/SIP)
-- [BAINB501](https://github.com/bchbenjamin/BAINB501)
 <!-- PROFILE_ACTIVITY_END -->
 
 ---
