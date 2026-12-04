@@ -128,8 +128,8 @@ A lightweight desktop video editor designed to stay usable on low-spec PCs, with
 
 <!-- PROFILE_ACTIVITY_START -->
 - [agent](https://github.com/bchbenjamin/agent)
-- [Beeper](https://github.com/bchbenjamin/Beeper) — Unofficial community native Beeper client for Windows and Fedora — lightweight, no separate hosting
 - [siddhi](https://github.com/bchbenjamin/siddhi)
+- [Beeper](https://github.com/bchbenjamin/Beeper) — Unofficial community native Beeper client for Windows and Fedora — lightweight, no separate hosting
 - [capstone-CP002-benjamin-yogeetha](https://github.com/bchbenjamin/capstone-CP002-benjamin-yogeetha)
 - [SIP](https://github.com/bchbenjamin/SIP)
 <!-- PROFILE_ACTIVITY_END -->
