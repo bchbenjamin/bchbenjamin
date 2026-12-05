@@ -16,11 +16,18 @@
     "db:migrate": "node scripts/migrate-db.mjs",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "snapshot:pages": "tsx scripts/prepare-pages-snapshot.mts",
-    "build:pages": "npm run build:cloudflare && npm run snapshot:pages"
+    "build:pages": "npm run build:cloudflare && npm run snapshot:pages",
+    "build:backend": "esbuild backend/src/main.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=backend/dist/main.mjs",
+    "start:backend": "node backend/dist/main.mjs",
+    "snapshot:sqlite": "tsx scripts/export-sqlite-snapshot.mts"
   },
   "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/rate-limit": "10.3.0",
+    "@fastify/static": "8.3.0",
     "@neondatabase/serverless": "1.1.0",
     "@pdf-lib/fontkit": "1.1.1",
+    "fastify": "5.12.8",
     "framer-motion": "14.14.0",
     "gsap": "3.15.1",
     "jose": "6.2.0",
@@ -38,6 +45,7 @@
     "@types/nodemailer": "7.0.4",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.2",
     "eslint": "10.15.0",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.5",

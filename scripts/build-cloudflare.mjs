@@ -1,4 +1,4 @@
-import {cpSync,mkdirSync,writeFileSync,rmSync,readFileSync,symlinkSync} from "node:fs";
+import {existsSync,cpSync,mkdirSync,writeFileSync,rmSync,readFileSync,symlinkSync} from "node:fs";
 import {resolve,join} from "node:path";
 import {spawnSync} from "node:child_process";
 const root=process.cwd(),stage=resolve(".cloudflare-stage"),output=resolve("cloudflare-dist");
@@ -6,7 +6,7 @@ const assetOrigin="https://www.bchbenjamin.in";
 const adminOrigin=process.env.CF_ADMIN_ORIGIN||"https://api.bchbenjamin.in";
 for(const origin of [assetOrigin,adminOrigin]){const url=new URL(origin);if(url.protocol!=="https:"&&url.hostname!=="127.0.0.1"&&url.hostname!=="localhost")throw Error("HTTPS origin required");if(url.pathname!=="/"||url.username||url.password||url.search||url.hash)throw Error("Origin must not include a path or credentials")}
 rmSync(stage,{recursive:true,force:true});mkdirSync(stage);
-for(const file of ["package.json","tsconfig.json","next-env.d.ts","postcss.config.mjs","public","src"])cpSync(resolve(file),join(stage,file),{recursive:true});
+for(const file of ["package.json","tsconfig.json","next-env.d.ts","postcss.config.mjs","public","src"])if(existsSync(resolve(file)))cpSync(resolve(file),join(stage,file),{recursive:true});
 symlinkSync(resolve("node_modules"),join(stage,"node_modules"),"dir");
 // Strip every server route and admin component from the deployed app tree.
 const app=join(stage,"src/app");

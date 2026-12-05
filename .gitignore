@@ -44,3 +44,6 @@ next-env.d.ts
 
 .cloudflare-stage/
 cloudflare-dist/
+
+/backend/dist/
+/backend/.env

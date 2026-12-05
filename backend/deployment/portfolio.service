@@ -1,0 +1,25 @@
+[Unit]
+Description=Portfolio Fastify backend
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=portfolio
+Group=portfolio
+WorkingDirectory=/opt/portfolio-backend
+EnvironmentFile=/etc/portfolio/backend.env
+Environment=NODE_ENV=production
+UMask=0077
+ExecStart=/usr/bin/node --max-old-space-size=160 /opt/portfolio-backend/backend/dist/main.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=portfolio
+MemoryHigh=192M
+MemoryMax=256M
+TasksMax=64
+[Install]
+WantedBy=multi-user.target

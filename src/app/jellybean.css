@@ -766,3 +766,5 @@ html[data-portfolio-booted=true] .jb-boot{display:none}
 .jb-sound-settings select{background:#222;color:#fff;border:1px solid #777;padding:8px;max-width:100%}
 .jb-sound-settings input{accent-color:#33b5e5;max-width:50%}
 .jb-sound-settings small{display:block;opacity:.75;line-height:1.4}
+.jb-alarm-overlay{z-index:999;display:grid;place-items:center;background:#000a}
+.jb-alarm-dialog{padding:20px;max-width:90%;background:#222;border:1px solid #777;display:grid;gap:12px;color:#fff}

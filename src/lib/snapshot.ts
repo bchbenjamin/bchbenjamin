@@ -1,3 +1,4 @@
+import {normalizePortfolioCopy,normalizeCalendarEvents} from "./portfolio-copy";
 import type {SiteContent} from "./content";
 export const SNAPSHOT_SCHEMA=1;
 export type PublicSnapshot={schema:1;revision:string;publishedAt:string;site:SiteContent};
@@ -33,7 +34,7 @@ export function makeSnapshot(site:SiteContent,assets:PublicAsset[],origin:string
   notifications:(site.notifications??[]).filter(n=>!n.revoked&&Date.parse(n.expires_at)>Date.parse(publishedAt)),
   experience:site.experience,education:site.education,achievements:site.achievements.map(a=>({...a,imageUrl:assetUrl(a.imageUrl)})),skillGroups:site.skillGroups,
   homeSections:site.homeSections.map(s=>copyKeys(s,["id","type","enabled","order"])),homeContent,
-  launcher:{...launcher,wallpaperImageUrl:assetUrl(launcher.wallpaperImageUrl)??"",customApps:launcher.customApps.map(a=>({...copyKeys(a,["id","name","url"]),iconUrl:assetUrl(a.iconUrl)}))}
+  launcher:{...launcher,portfolioCopy:normalizePortfolioCopy(site.launcher.portfolioCopy),calendarEvents:normalizeCalendarEvents(site.launcher.calendarEvents),wallpaperImageUrl:assetUrl(launcher.wallpaperImageUrl)??"",customApps:launcher.customApps.map(a=>({...copyKeys(a,["id","name","url"]),iconUrl:assetUrl(a.iconUrl)}))}
  }};
 }
 export function parseSnapshot(value:unknown):PublicSnapshot{

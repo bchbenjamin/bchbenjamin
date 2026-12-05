@@ -1,3 +1,4 @@
+import {normalizePortfolioCopy,normalizeCalendarEvents,type PortfolioCopy,type CalendarEvent} from "./portfolio-copy";
 import type {PublicFile} from "./public-files";
 import { cache } from "react";
 import siteData from "../data/site.json";
@@ -31,7 +32,7 @@ export interface Achievement { label: string; title: string; detail: string; ima
 export interface SkillGroup { name: string; skills: string[]; }
 export interface HomeSection { id: string; type: string; enabled: boolean; order: number; }
 export interface LauncherShortcut { id: string; name: string; url: string; iconUrl?: string; }
-export interface LauncherConfig { customApps: LauncherShortcut[]; homeLayout: LauncherHomeLayout; chessComProfileUrl: string; lichessProfileUrl: string; wallpaper: "water" | "android-default" | "custom"; wallpaperImageUrl: string; appLabels: Record<string,string>; microbeCount: number; microbeSpeed: number; appColumns: number; showLabels: boolean; hiddenApps: string[]; appOrder: string[]; showSearch: boolean; showClock: boolean; showGallery: boolean; showStatusBar: boolean; showDock: boolean; showPageIndicator: boolean; showNavigationBar: boolean; }
+export interface LauncherConfig { portfolioCopy?: PortfolioCopy; calendarEvents?: CalendarEvent[]; customApps: LauncherShortcut[]; homeLayout: LauncherHomeLayout; chessComProfileUrl: string; lichessProfileUrl: string; wallpaper: "water" | "android-default" | "custom"; wallpaperImageUrl: string; appLabels: Record<string,string>; microbeCount: number; microbeSpeed: number; appColumns: number; showLabels: boolean; hiddenApps: string[]; appOrder: string[]; showSearch: boolean; showClock: boolean; showGallery: boolean; showStatusBar: boolean; showDock: boolean; showPageIndicator: boolean; showNavigationBar: boolean; }
 export interface HomeContent {
   heroEyebrow: string; focus: string; aboutTitle: string; aboutParagraphs: string[];
   projectsTitle: string; projectsDescription: string; skillsTitle: string; skillsDescription: string;
@@ -223,6 +224,7 @@ async function loadSiteContent(): Promise<SiteContent> {
     launcher.appColumns = Math.max(3, Math.min(6, Number(launcher.appColumns) || 4));
     launcherConfig = {
       ...launcher,
+      portfolioCopy:normalizePortfolioCopy(launcher.portfolioCopy),calendarEvents:normalizeCalendarEvents(launcher.calendarEvents),
       homeLayout: normalizeLauncherHomeLayout(launcher.homeLayout),
       hiddenApps: Array.isArray(launcher.hiddenApps) ? launcher.hiddenApps.map(String).filter(id => !["bengaluruduru", "ease-health", "academic-results", "peer-management"].includes(id)) : [],
       appOrder: Array.isArray(launcher.appOrder) ? [...new Set([...launcher.appOrder.map(String).filter(id => DEFAULT_LAUNCHER.appOrder.includes(id) || (Array.isArray(launcher.customApps) && launcher.customApps.some(app => app && typeof app.id === "string" && app.id === id))), ...DEFAULT_LAUNCHER.appOrder])] : DEFAULT_LAUNCHER.appOrder,

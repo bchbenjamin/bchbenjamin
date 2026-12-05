@@ -1,9 +1,10 @@
 "use client";
 
+import {COPY_DEFAULTS,normalizePortfolioCopy,normalizeCalendarEvents,type PortfolioCopy,type CalendarEvent,type CopyKey} from "@/lib/portfolio-copy";
 import { useCallback, useEffect, useState } from "react";
 const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
 type Section = { id: string; type: string; enabled: boolean; order: number };
-type LauncherConfig = { homeLayout: { icons: Record<string, { panel: number; slot: number }>; widgets: Record<string, { panel: number; row: number; column: number }> }; chessComProfileUrl: string; lichessProfileUrl: string; customApps: { id: string; name: string; url: string; iconUrl?: string }[]; wallpaper: "water" | "android-default" | "custom"; wallpaperImageUrl: string; appLabels: Record<string,string>; microbeCount: number; microbeSpeed: number; appColumns: number; showLabels: boolean; hiddenApps: string[]; appOrder: string[]; showSearch: boolean; showClock: boolean; showGallery: boolean; showStatusBar: boolean; showDock: boolean; showPageIndicator: boolean; showNavigationBar: boolean };
+type LauncherConfig = { portfolioCopy?: PortfolioCopy;calendarEvents?: CalendarEvent[]; homeLayout: { icons: Record<string, { panel: number; slot: number }>; widgets: Record<string, { panel: number; row: number; column: number }> }; chessComProfileUrl: string; lichessProfileUrl: string; customApps: { id: string; name: string; url: string; iconUrl?: string }[]; wallpaper: "water" | "android-default" | "custom"; wallpaperImageUrl: string; appLabels: Record<string,string>; microbeCount: number; microbeSpeed: number; appColumns: number; showLabels: boolean; hiddenApps: string[]; appOrder: string[]; showSearch: boolean; showClock: boolean; showGallery: boolean; showStatusBar: boolean; showDock: boolean; showPageIndicator: boolean; showNavigationBar: boolean };
 const defaultLauncher: LauncherConfig = { homeLayout: { icons: {}, widgets: {} }, chessComProfileUrl: "https://www.chess.com", lichessProfileUrl: "https://lichess.org", customApps: [], wallpaper: "android-default", wallpaperImageUrl: "", appLabels: {}, microbeCount: 28, microbeSpeed: 0.65, appColumns: 4, showLabels: true, hiddenApps: [], appOrder: ["about","files","certifications","gallery","projects","breach-defend","hermes-quizzer","street-safety","googleplus","experience","education","skills","terminal","magisk","github","contact","settings","chess","achievements","journey","email","contactDetails"], showSearch: true, showClock: true, showGallery: true, showStatusBar: true, showDock: true, showPageIndicator: true, showNavigationBar: true };
 type HomeContent = { heroEyebrow: string; focus: string; aboutTitle: string; aboutParagraphs: string[]; projectsTitle: string; projectsDescription: string; skillsTitle: string; skillsDescription: string; contactTitle: string; contactDescription: string };
 const labels: Record<string, string> = { "image-gallery": "Horizontal project image gallery", hero: "Opening hero", principles: "Principles strip", "achievement-gallery": "Achievement gallery", projects: "Selected projects", about: "About", skills: "Skills and tools", contact: "Contact" };
@@ -78,7 +79,7 @@ export default function SiteBuilder() {
       const latestResult = await latestResponse.json() as { draftConfig?: string | { launcher?: Partial<LauncherConfig> }; draft_config?: string | { launcher?: Partial<LauncherConfig> } };
       const latestRaw = latestResult.draftConfig ?? latestResult.draft_config;
       const latest = typeof latestRaw === "string" ? JSON.parse(latestRaw) as { launcher?: Partial<LauncherConfig> } : latestRaw as { launcher?: Partial<LauncherConfig> };
-      const mergedLauncher = { ...launcher, homeLayout: latest?.launcher?.homeLayout ?? launcher.homeLayout };
+      const mergedLauncher = { ...launcher, portfolioCopy:normalizePortfolioCopy(launcher.portfolioCopy),calendarEvents:normalizeCalendarEvents(launcher.calendarEvents),homeLayout: latest?.launcher?.homeLayout ?? launcher.homeLayout };
       const config = { home: { sections: sections.map((item, i) => ({ ...item, order: (i + 1) * 10 })), content }, launcher: mergedLauncher };
       const saved = await fetch(`${apiBase}/api/v1/admin/site-configuration`, { method: "PUT", credentials: "include", headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": token }, body: JSON.stringify(config) });
       if (!saved.ok) throw new Error("Could not save the site draft.");
@@ -106,6 +107,13 @@ export default function SiteBuilder() {
         <label>Contact heading<input value={content.contactTitle} onChange={(event) => setContent((value) => ({ ...value, contactTitle: event.target.value }))} /></label>
         <label>Contact description<input value={content.contactDescription} onChange={(event) => setContent((value) => ({ ...value, contactDescription: event.target.value }))} /></label>
       </div>
+      </div>
+      <div className="site-content-editor">
+        <div className="admin-list-top"><strong>Portfolio app copy</strong><span>PUBLIC TEXT</span></div>
+        <p>Customize the personal copy shown across the public apps. Leave a birthday date blank to hide it.</p>
+        <div className="site-content-grid">{(Object.keys(COPY_DEFAULTS) as CopyKey[]).map(key=><label key={key}>{key.replace(/([A-Z])/g," $1")}<input maxLength={key==="birthdayMonthDay"?5:500} value={launcher.portfolioCopy?.[key]??COPY_DEFAULTS[key]} onChange={e=>setLauncher(v=>({...v,portfolioCopy:{...v.portfolioCopy,[key]:e.target.value}}))}/></label>)}</div>
+        <div className="admin-list-top"><strong>Calendar milestones</strong><button type="button" onClick={()=>setLauncher(v=>({...v,calendarEvents:[...(v.calendarEvents??[]),{date:"",title:"",detail:""}]}))}>Add event</button></div>
+        {(launcher.calendarEvents??[]).map((event,i)=><fieldset key={i} className="site-content-grid"><legend>Event {i+1}</legend>{(["date","title","detail"] as const).map(key=><label key={key}>{key}<input type={key==="date"?"date":"text"} value={event[key]} onChange={e=>setLauncher(v=>({...v,calendarEvents:(v.calendarEvents??[]).map((item,j)=>i===j?{...item,[key]:e.target.value}:item)}))}/></label>)}<button type="button" onClick={()=>setLauncher(v=>({...v,calendarEvents:(v.calendarEvents??[]).filter((_,j)=>j!==i)}))}>Remove</button></fieldset>)}
       </div>
       <div className="site-content-editor launcher-editor">
         <div className="admin-list-top"><strong>Launcher and wallpaper</strong><span>ANDROID INTERFACE</span></div>
