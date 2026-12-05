@@ -18,6 +18,8 @@ export default function AgentAccessPanel() {
   const [name, setName] = useState("Portfolio agent");
   const [read, setRead] = useState(true);
   const [propose, setPropose] = useState(false);
+  const [resume, setResume] = useState(false);
+  const [privateRead, setPrivateRead] = useState(false);
   const [expiry, setExpiry] = useState("90");
   const [newToken, setNewToken] = useState("");
   const [busy, setBusy] = useState(false);
@@ -45,7 +47,7 @@ export default function AgentAccessPanel() {
   }, [load]);
 
   async function createToken() {
-    const scopes = [read ? "portfolio:read" : "", propose ? "portfolio:propose" : ""].filter(Boolean);
+    const scopes = [read ? "portfolio:read" : "", propose ? "portfolio:propose" : "", resume ? "portfolio:resume" : "", privateRead ? "portfolio:private-read" : ""].filter(Boolean);
     if (!scopes.length) { setMessage("Choose at least one scope."); return; }
     setBusy(true);
     try {
@@ -96,16 +98,16 @@ export default function AgentAccessPanel() {
   return (
     <section className="agent-access-panel">
       <div className="admin-manager-head"><div><p className="eyebrow">REST + MCP / AGENT ACCESS</p><h2>Scoped agent connections.</h2></div><span className="linkedin-connection">HUMAN APPROVAL REQUIRED</span></div>
-      <p className="admin-muted">Agents can read published portfolio data and submit change proposals. They cannot write directly to your CMS.</p>
+      <p className="admin-muted">Agents can edit site drafts, submit content proposals and generate private resumes when explicitly granted the corresponding scope.</p>
       <div className="agent-create-grid">
         <label>Token name<input value={name} onChange={(event) => setName(event.target.value)} maxLength={120} /></label>
         <label>Expiry<select value={expiry} onChange={(event) => setExpiry(event.target.value)}><option value="30">30 days</option><option value="90">90 days</option><option value="180">180 days</option><option value="365">365 days</option></select></label>
         <label className="agent-scope"><input type="checkbox" checked={read} onChange={(event) => setRead(event.target.checked)} /> portfolio:read</label>
         <label className="agent-scope"><input type="checkbox" checked={propose} onChange={(event) => setPropose(event.target.checked)} /> portfolio:propose</label>
-        <button className="button button-primary" type="button" disabled={busy || !name.trim()} onClick={() => void createToken()}>Create API token</button>
+        <label className="agent-scope"><input type="checkbox" checked={resume} onChange={e=>setResume(e.target.checked)}/> portfolio:resume (private PDFs)</label><label className="agent-scope"><input type="checkbox" checked={privateRead} onChange={e=>setPrivateRead(e.target.checked)}/> portfolio:private-read (private CMS)</label><button className="button button-primary" type="button" disabled={busy || !name.trim()} onClick={() => void createToken()}>Create API token</button>
       </div>
       {newToken && <div className="agent-token-reveal"><span>ONE-TIME SECRET — COPY NOW</span><code>{newToken}</code><button type="button" onClick={() => void navigator.clipboard.writeText(newToken)}>Copy token</button></div>}
-      <div className="agent-mcp-note"><strong>MCP endpoint</strong><code>{apiBase}/mcp</code><span>Use the token as an HTTP Bearer credential. MCP tools: portfolio_get_profile, portfolio_list_projects, portfolio_create_change_proposal.</span></div>
+      <div className="agent-mcp-note"><strong>MCP endpoint</strong><code>{apiBase}/mcp</code><span>Use the token as an HTTP Bearer credential. MCP is disabled until explicitly enabled on the server. Tools are filtered by token scope.</span></div>
       <div className="linkedin-drafts-head"><span>API TOKENS / {tokens.length}</span><button type="button" disabled={busy} onClick={() => void load()}>Refresh</button></div>
       <div className="agent-token-list">
         {tokens.map((item) => <article className="agent-token-row" key={item.id}><div><strong>{item.name}</strong><span>{item.token_prefix}… · {item.scopes}</span><small>{item.revoked_at ? "REVOKED" : `Expires ${new Date(item.expires_at).toLocaleDateString()}`}</small></div>{!item.revoked_at && <button type="button" disabled={busy} onClick={() => void revoke(item.id)}>Revoke</button>}</article>)}

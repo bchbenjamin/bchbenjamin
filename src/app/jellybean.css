@@ -757,3 +757,12 @@ html[data-portfolio-booted=true] .jb-boot{display:none}
   .jb-outside-hint{display:none}
 }
 .jb-wifi-screen>.jb-wifi-external{display:block;width:calc(100% - 32px);margin:16px;padding:12px;box-sizing:border-box;border:1px solid #aaa;border-radius:2px;background:linear-gradient(#fafafa,#dedede);color:#222;font:400 15px Roboto,Arial,sans-serif;text-decoration:none;text-align:center;box-shadow:0 1px 2px #0002}.jb-wifi-screen>.jb-wifi-external:active{background:#a5e2f6}
+
+.jb-sound-settings{padding:12px;color:inherit}
+.jb-sound-settings section{display:grid;gap:8px;margin-bottom:16px}
+.jb-sound-settings .jb-sound-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid #ffffff24}
+.jb-sound-settings label{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.jb-sound-settings .jb-sound-row label{flex:1;display:grid;min-width:150px}
+.jb-sound-settings select{background:#222;color:#fff;border:1px solid #777;padding:8px;max-width:100%}
+.jb-sound-settings input{accent-color:#33b5e5;max-width:50%}
+.jb-sound-settings small{display:block;opacity:.75;line-height:1.4}

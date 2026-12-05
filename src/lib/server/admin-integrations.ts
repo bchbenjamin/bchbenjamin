@@ -7,7 +7,7 @@ export async function integrations(request:Request,resource:string,path:string[]
  if(resource==="agent-tokens"){
   if(!id&&request.method==="GET")return sql`SELECT id,token_prefix,name,scopes,created_at,expires_at,last_used_at,revoked_at FROM agent_api_tokens ORDER BY created_at DESC`;
   if(!id&&request.method==="POST"){const b=await body(request),name=String(b.name??"").trim(),scopes=b.scopes,days=b.expiresInDays??90;
-   if(!name||name.length>120||!Array.isArray(scopes)||!scopes.length||scopes.some(x=>!["portfolio:read","portfolio:propose"].includes(x))||typeof days!=="number"||!Number.isInteger(days)||days<1||days>365)throw new ApiError(400,"Invalid token specification");
+   if(!name||name.length>120||!Array.isArray(scopes)||!scopes.length||scopes.some(x=>!["portfolio:read","portfolio:propose","portfolio:private-read","portfolio:resume"].includes(x))||typeof days!=="number"||!Number.isInteger(days)||days<1||days>365)throw new ApiError(400,"Invalid token specification");
    const token="bch_pat_"+randomBytes(32).toString("base64url"),prefix=token.slice(0,20);
    const [r]=await sql`INSERT INTO agent_api_tokens(token_hash,token_prefix,name,scopes,created_by,expires_at) VALUES (${sha256(token)},${prefix},${name},${[...new Set(scopes)].join(",")},${a.subject},now()+(${days}*interval '1 day')) RETURNING id,expires_at`;await audit(a,"CREATE","agent-token",r.id);return {id:r.id,token,prefix,name,scopes,expiresAt:r.expires_at};
   }

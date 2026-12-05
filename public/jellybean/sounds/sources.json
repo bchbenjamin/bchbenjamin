@@ -1,0 +1,128 @@
+[
+  {
+    "path": "notification/Aldebaran.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/Aldebaran.ogg",
+    "sha256": "ba01cdd57c1697cc7dddc66f311b574c5fc323564c7967cc311e67aa05125f27",
+    "bytes": 7593
+  },
+  {
+    "path": "notification/Beat_Box_Android.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/Beat_Box_Android.ogg",
+    "sha256": "f9afd021c8ad09a96057cd01d3eca035a545e259c3efd1dd3844b7b08bc16825",
+    "bytes": 34601
+  },
+  {
+    "path": "notification/Cricket.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/Cricket.ogg",
+    "sha256": "7d0899e94608d3f2e617c7f1d740d4b69bb74ce9f4132bf68912812103e38792",
+    "bytes": 10936
+  },
+  {
+    "path": "notification/Doink.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/Doink.ogg",
+    "sha256": "4e83fe49713fed86abd2d101ddca7d75a903d06a9a1b56dc7d183110ab0596c0",
+    "bytes": 8911
+  },
+  {
+    "path": "notification/Pixiedust.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/pixiedust.ogg",
+    "sha256": "e325e573e3e5d66c4ea3b6b33dcc5fbde30d849632aadf958cec0e5662f025dd",
+    "bytes": 16905
+  },
+  {
+    "path": "notification/Tinkerbell.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/notifications/Tinkerbell.ogg",
+    "sha256": "11eb6d426576bea2c532d8b40eb69183bff168db494d116399b3d8104e7b98cc",
+    "bytes": 18858
+  },
+  {
+    "path": "alarm/Alarm_Beep_01.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/Alarm_Beep_01.ogg",
+    "sha256": "536bcfb1d1e0e5a917233b268bdcdd85949a5c64941c1b96344029ac9cd008b9",
+    "bytes": 16130
+  },
+  {
+    "path": "alarm/Alarm_Beep_02.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/Alarm_Beep_02.ogg",
+    "sha256": "811612558a9e76830e9b7f5473b3a9310d9c86c6246c3e8cad14dd03c1589edd",
+    "bytes": 5898
+  },
+  {
+    "path": "alarm/Alarm_Buzzer.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/Alarm_Buzzer.ogg",
+    "sha256": "adf8d4a90fb218a1447a0d00cf361e0bf60d0e45530951da79462b8354103082",
+    "bytes": 11368
+  },
+  {
+    "path": "alarm/Alarm_Classic.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/Alarm_Classic.ogg",
+    "sha256": "b68968d3da303ca26111dfa2334008bf1258629eb5f75cc7c6f25525d5b71b29",
+    "bytes": 27052
+  },
+  {
+    "path": "alarm/Cesium.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/alarms/Cesium.ogg",
+    "sha256": "ba4ddd1fe95b8facacb75d36d69d6fa2adbf4b4386993b2637f4abfc41237beb",
+    "bytes": 27025
+  },
+  {
+    "path": "ringtone/ANDROMEDA.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/ringtones/ANDROMEDA.ogg",
+    "sha256": "893fcf16d03465410138dfd065692725347173f8599ad52bee2a46da0eb3651b",
+    "bytes": 25014
+  },
+  {
+    "path": "ringtone/Aquila.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/ringtones/Aquila.ogg",
+    "sha256": "120ae568ace0f95681a979e133e5a6b16fce687aa14186732c91d83143697965",
+    "bytes": 21509
+  },
+  {
+    "path": "ringtone/Carina.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/ringtones/Carina.ogg",
+    "sha256": "326ef72afaf3af0e95d0e8ff921be2650a66173623749132baeba9fd46c71cf3",
+    "bytes": 15462
+  },
+  {
+    "path": "ringtone/FreeFlight.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/ringtones/FreeFlight.ogg",
+    "sha256": "b6ffafbad27e2b07766b629f97ee9df1cdef29c2a47ed6ef8a79d9046cc3a6c8",
+    "bytes": 113055
+  },
+  {
+    "path": "ringtone/Orion.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/ringtones/Orion.ogg",
+    "sha256": "de711f96b3349072515633437b07c8fd97417bce1947cbb08a140a700bc67b22",
+    "bytes": 54456
+  },
+  {
+    "path": "ringtone/Ring_Classic_01.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/Ring_Classic_01.ogg",
+    "sha256": "498f36d6c3573e26a7c238807c3fcf32e138d2d5a82fe0962fea877bc13ae165",
+    "bytes": 53097
+  },
+  {
+    "path": "effects/Effect_Tick.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/effects/Effect_Tick.ogg",
+    "sha256": "9e1fff1d0ddf442e3eb08a78c0e3ed34e57f7fdf65ab896f59949efb309c3322",
+    "bytes": 3994
+  },
+  {
+    "path": "effects/camera_click.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/effects/camera_click.ogg",
+    "sha256": "00c282d79d468edf5653705aa38b84f094d2ee7f04c4f7e0c28f0900ce69bb87",
+    "bytes": 4851
+  },
+  {
+    "path": "effects/KeypressStandard.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/effects/KeypressStandard.ogg",
+    "sha256": "a0564cc9bad8667abde7fd3d72df038a8ea5ef1bf67fb57b32801931a8fc3d3f",
+    "bytes": 5194
+  },
+  {
+    "path": "effects/Unlock.ogg",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/android-4.1.2_r1/data/sounds/effects/Unlock.ogg",
+    "sha256": "db08ac8433863de6f2249d05b4b9d9ee8876deecfb271b459ca80c7291307a0e",
+    "bytes": 4666
+  }
+]
