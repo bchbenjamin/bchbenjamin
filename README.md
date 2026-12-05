@@ -127,8 +127,8 @@ A lightweight desktop video editor designed to stay usable on low-spec PCs, with
 ## Recent public activity
 
 <!-- PROFILE_ACTIVITY_START -->
-- [agent](https://github.com/bchbenjamin/agent)
 - [siddhi](https://github.com/bchbenjamin/siddhi)
+- [coneale-infrastructure](https://github.com/bchbenjamin/coneale-infrastructure) — Coneale: personal AI control plane, authenticated MCP, and managed device execution infrastructure.
 - [Beeper](https://github.com/bchbenjamin/Beeper) — Unofficial community native Beeper client for Windows and Fedora — lightweight, no separate hosting
 - [capstone-CP002-benjamin-yogeetha](https://github.com/bchbenjamin/capstone-CP002-benjamin-yogeetha)
 - [SIP](https://github.com/bchbenjamin/SIP)
